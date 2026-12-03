@@ -11,7 +11,7 @@
 comma 3X · comma Pedal · Smart DSU
 
 [![Validation](https://github.com/groxaxo/prius-pedal/actions/workflows/prius-pedal.yml/badge.svg?branch=main)](https://github.com/groxaxo/prius-pedal/actions/workflows/prius-pedal.yml)
-[![Status: development candidate](https://img.shields.io/badge/status-development_candidate-e4ad55)](docs/PRIUS_2016_OWNER_GUIDE.md#current-status)
+[![Status: software tested and parked verified](https://img.shields.io/badge/status-software_tested_%7C_parked_verified-2e8b57)](docs/PRIUS_2016_OWNER_GUIDE.md#current-status)
 [![License: MIT](https://img.shields.io/badge/license-MIT-58cfa3)](LICENSE)
 
 [**2016 Prius owner guide**](docs/PRIUS_2016_OWNER_GUIDE.md) · [How it works](docs/PRIUS_PEDAL.md) · [Validation](#validation) · [Changelog](CHANGELOG.md)
@@ -19,7 +19,7 @@ comma 3X · comma Pedal · Smart DSU
 </div>
 
 > [!IMPORTANT]
-> **Development candidate — hardware validation is still pending.** The software tests and firmware build pass, but this project has not been qualified in the car. The branch bundles a matching panda application and development bootstub. Back up the device and verify the firmware pair and its signing configuration before controlled installation. Bundled firmware and a successful boot do not establish in-car acceptance.
+> **Software tested and verified on a parked 2016 Toyota Prius.** Automated regression and safety tests passed, the firmware built successfully, and the installed comma 3X passed startup and reboot checks on 8 November 2026. [Parked telemetry](docs/PRIUS_PARKED_VERIFICATION.md) showed valid CAN, no ACC or Panda faults, and inactive actuator commands. Physical road engagement, automatic restart, braking and driver overrides remain pending.
 
 The four-byte Smart DSU path now uses **openpilot longitudinal control**, following FrogPilot. The port no longer misclassifies the legacy stock-ACC watchdog status as a Cruise Fault during takeover, so Experimental Mode is available again. Other device faults and CAN integrity checks remain enforced. See the [source comparison and compatibility details](docs/PRIUS_PEDAL.md#four-byte-sdsu-takeover-status); [parked installation and reboot checks have passed](docs/PRIUS_PARKED_VERIFICATION.md), while road engagement and braking acceptance are still pending.
 
@@ -81,7 +81,8 @@ The automated workflow runs Toyota integration tests, CAN regression tests, the 
 | **Safety line coverage** | 100%; all 190 functions covered locally |
 | **Panda firmware** | STM32H7 build passed locally and on GitHub Actions |
 | **Physical comma 3X rebuild and startup** | Native application rebuilt and reinstalled; 23 Toyota tests passed and 101 Prius safety tests ran with 8 skips and no failures; reboot, banner, firmware and SSH verified on 7 November 2026; [record and limits](docs/DEVICE_VERIFICATION.md) |
-| **In-car acceptance** | **Pending** — software evidence does not establish physical vehicle behavior |
+| **Parked vehicle verification** | Passed on 8 November 2026. See the [Smart DSU verification record](docs/PRIUS_PARKED_VERIFICATION.md) and the [stop-and-go package reboot checks](docs/PRIUS_STOP_AND_GO.md#installed-and-reboot-verified-on-8-november-2026). |
+| **Physical driving acceptance** | Pending for road engagement, automatic restart, braking and driver overrides |
 
 **[View the latest validation runs →](https://github.com/groxaxo/prius-pedal/actions/workflows/prius-pedal.yml)**
 
